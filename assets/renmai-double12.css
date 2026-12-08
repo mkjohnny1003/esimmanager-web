@@ -1,0 +1,43 @@
+/* Scoped, time-limited Card Master campaign. */
+.rm-offer,.rm-offer *{box-sizing:border-box}
+.rm-offer{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:.85fr 1.35fr;max-width:1120px;margin:22px auto 36px;color:#f8f6ff;background:#101830;background-image:radial-gradient(circle at 16% 22%,#2a77a899,transparent 52%),radial-gradient(circle at 94% 88%,#6441a877,transparent 50%);border:1px solid #aad8f68a;border-radius:27px;box-shadow:0 22px 65px #07182f4d;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans",sans-serif;text-align:left;line-height:1.5}
+.rm-offer::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#a5d9ff77 1px,transparent 1.5px);background-size:47px 47px;opacity:.45}
+.rm-offer-banner{scroll-margin-top:80px}
+.rm-offer-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:340px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#2b81bc70,transparent 64%)}
+.rm-offer-art::before{content:"";position:absolute;width:280px;height:280px;border:1px solid #8be0ff88;border-radius:50%;box-shadow:0 0 0 35px #82c6ff0d,0 0 0 70px #b996ff0b,0 0 75px #6bc8ff4d;animation:rm-arrive .85s both}
+.rm-offer-art strong{z-index:1;white-space:nowrap;font-size:clamp(82px,9vw,145px);font-weight:950;letter-spacing:-.1em;line-height:1;background:linear-gradient(135deg,#fff 10%,#9ce8ff 48%,#e2b5ff 80%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 10px 18px #04142b);animation:rm-arrive .8s both}
+.rm-offer-art strong span{font-size:.55em;vertical-align:middle}
+.rm-offer-stars{position:absolute;top:16%;color:#b8e9ff;font-size:20px;letter-spacing:1.2em}
+.rm-offer-art small{z-index:1;margin-top:18px;color:#cceeff;font-size:12px;font-weight:800;letter-spacing:.45em}
+.rm-offer-copy{position:relative;z-index:1;min-width:0;padding:33px 34px 30px}
+.rm-offer-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:17px;font-weight:850}
+.rm-offer-brand img{width:42px;height:42px;margin:0;border-radius:11px}
+.rm-offer-kicker{margin:0 0 8px;color:#aeeaff;font-size:13px;font-weight:750;letter-spacing:.1em}
+.rm-offer h2{margin:0 0 9px;color:#fff;font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.18}
+.rm-offer-item{margin:0 0 11px;color:#d9eaff;font-size:16px;font-weight:700}
+.rm-offer-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:7px}
+.rm-offer-price del{color:#bbc7d9;font-size:23px}
+.rm-offer-price strong{color:#a6edff;font-size:clamp(58px,6vw,76px);line-height:1.12;letter-spacing:-.05em;text-shadow:0 2px 26px #2db4ff66}
+.rm-offer-deadline{margin:0 0 11px;color:#f7e1b1;font-size:14px;font-weight:800}
+.rm-offer-countdown{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:17px;color:#cfdaee;font-size:12px}
+.rm-offer-countdown b{color:#aeeaff;font-size:22px;font-variant-numeric:tabular-nums}
+.rm-offer-cta,.rm-offer-secondary{display:flex;align-items:center;justify-content:center;width:100%;min-height:47px;padding:10px 15px;border-radius:11px;font:inherit;font-size:15px;font-weight:850;text-align:center;text-decoration:none;cursor:pointer}
+.rm-offer-cta{color:#0d263d;background:linear-gradient(110deg,#8eeaff,#d2faff 55%,#a9bbff);border:1px solid #e3fbff}
+.rm-offer-secondary{margin-top:8px;color:#d6eafa;background:#223651;border:1px solid #7195b0}
+.rm-offer-instruction{margin:14px 0 5px;color:#e9f0ff;font-size:13px}
+.rm-offer-fine{margin:0;color:#b7c8d9;font-size:12px;line-height:1.65}
+.rm-offer-modal{width:min(860px,calc(100vw - 26px));max-width:none;max-height:calc(100dvh - 26px);padding:0;overflow-y:auto;margin:auto}
+.rm-offer-modal[open]{display:grid;animation:rm-modal .45s both}
+.rm-offer-modal::backdrop{background:#061221db;backdrop-filter:blur(7px)}
+.rm-offer-close{position:absolute;right:13px;top:12px;z-index:5;width:39px;height:39px;border-radius:50%;border:1px solid #81aecb;background:#213a55;color:#fff;font-size:24px;cursor:pointer}
+.rm-offer :focus-visible,.rm-offer-recommendation:focus-visible{outline:3px solid #ffc878;outline-offset:3px}
+.rm-offer-recommendation{display:flex!important;flex-direction:column;gap:5px;margin:10px 0 15px;padding:14px 16px;border:1px solid #91d8f0;border-radius:12px;color:#e8f8ff!important;background:linear-gradient(115deg,#153451,#2a3e79);text-decoration:none!important;line-height:1.5}
+.rm-offer-recommendation strong{font-size:16px;color:#bcefff}
+.rm-offer-recommendation span{font-size:12px;color:#d0d9ec}
+.rm-offer-old-price{color:#9a9daa;font-size:.48em}
+.rm-offer-new-price{color:#0b80aa}
+.rm-offer-price-label{display:block;color:#0879a3;font-size:14px;font-weight:800}
+@keyframes rm-arrive{from{opacity:0;transform:scale(.4) rotate(-9deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes rm-modal{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:640px){.rm-offer,.rm-offer-modal[open]{grid-template-columns:1fr}.rm-offer{margin:14px auto 25px;border-radius:21px}.rm-offer-art{min-height:150px}.rm-offer-art::before{width:165px;height:165px}.rm-offer-art strong{font-size:80px}.rm-offer-art small{margin-top:5px}.rm-offer-stars{top:4%;font-size:13px}.rm-offer-copy{padding:17px 20px 24px}.rm-offer h2{font-size:30px}.rm-offer-price strong{font-size:62px}.rm-offer-modal{width:calc(100vw - 18px)}.rm-offer-modal .rm-offer-art{min-height:132px}}
+@media(prefers-reduced-motion:reduce){.rm-offer,.rm-offer *,.rm-offer::before{animation:none!important;transition:none!important}}

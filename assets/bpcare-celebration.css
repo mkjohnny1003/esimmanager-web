@@ -1,0 +1,108 @@
+/* Isolated campaign styles, shared by BPCare and its sister-app recommendations. */
+.bp-offer, .bp-offer * { box-sizing: border-box; }
+.bp-offer {
+  --bp-gold: #ffe3a2;
+  position: relative; isolation: isolate; overflow: hidden;
+  color: #fff7e9; background: #180f2b;
+  background-image: radial-gradient(ellipse at 10% 20%, #8a2e77a6, transparent 55%), radial-gradient(ellipse at 95% 100%, #3f3eb4a1, transparent 55%);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+  text-align: left; line-height: 1.5;
+  border: 1px solid #eac48d80; border-radius: 28px;
+  box-shadow: 0 22px 70px #331b5a38, inset 0 0 65px #f8b05a0a;
+}
+.bp-offer::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, #ffe3a2b3 1px, transparent 1.5px);
+  background-size: 53px 53px; opacity: .32;
+}
+.bp-offer-banner { display: grid; grid-template-columns: .85fr 1.4fr; margin: 28px auto 42px; max-width: 1120px; scroll-margin-top: 90px; }
+[data-bpcare-promo="hero"] { padding: 0; }
+body > [data-bpcare-promo="hero"] { padding: 0 20px; }
+.bp-offer .bp-offer-copy { position: relative; z-index: 2; min-width: 0; padding: 36px 34px 30px; }
+.bp-offer .bp-offer-brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; margin: 0 0 20px; }
+.bp-offer .bp-offer-brand img { width: 40px; height: 40px; border-radius: 10px; margin: 0; }
+.bp-offer .bp-offer-brand-note { display: block; color: #e4c5de; font-size: 11px; letter-spacing: .12em; }
+.bp-offer .bp-offer-kicker { color: var(--bp-gold); font-size: 13px; letter-spacing: .14em; font-weight: 700; margin: 0 0 9px; }
+.bp-offer h2 { font-size: clamp(32px, 4.8vw, 50px); font-weight: 900; letter-spacing: -.04em; color: #fff8ec; line-height: 1.12; margin: 0 0 16px; }
+.bp-offer h2 span { display: block; color: #ffe3a2; }
+.bp-offer .bp-offer-item { font-size: 19px; margin: 0 0 4px; font-weight: 700; color: #fff7ed; }
+.bp-offer .bp-offer-price { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 10px; }
+.bp-offer-price > del { font-size: 20px; color: #dcc4df; }
+.bp-offer-price > strong { display: flex; align-items: baseline; gap: 5px; font-size: clamp(66px, 7vw, 86px); color: #ffe4a8; line-height: 1.1; letter-spacing: -.06em; text-shadow: 0 4px 35px #ffab3f50; }
+.bp-offer-price > strong > span { font-size: 26px; letter-spacing: -.03em; }
+.bp-offer-price > b { color: #fff; background: #bf275c; border: 1px solid #f98aab; border-radius: 7px; padding: 5px 9px; font-size: 14px; transform: rotate(-6deg); white-space: nowrap; }
+.bp-offer .bp-offer-deadline { font-size: 14px; font-weight: 750; color: #fff0d6; margin: 4px 0 12px; }
+.bp-offer-countdown { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #d5bbdf; margin-bottom: 19px; }
+.bp-offer-countdown b { font-size: 23px; font-variant-numeric: tabular-nums; color: #ffe3a2; letter-spacing: .05em; }
+.bp-offer-actions { display: flex; align-items: stretch; flex-direction: column; gap: 8px; }
+.bp-offer .bp-offer-cta, .bp-offer .bp-offer-secondary {
+  display: flex; justify-content: center; align-items: center; gap: 12px; text-decoration: none;
+  min-height: 48px; padding: 12px 16px; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 850;
+  cursor: pointer; width: 100%; margin: 0;
+}
+.bp-offer .bp-offer-cta { background: linear-gradient(105deg, #ffdc87, #fff0c7 50%, #ffc875); color: #36210e; border: 1px solid #fff2b8; box-shadow: 0 5px 25px #fbb75f36; }
+.bp-offer .bp-offer-cta:hover { filter: brightness(1.08); }
+.bp-offer .bp-offer-secondary { background: transparent; border: 1px solid #e2bbdb60; color: #f0d4ec; font-size: 13px; min-height: 44px; padding: 8px 14px; }
+.bp-offer :focus-visible, .bp-offer-recommendation:focus-visible { outline: 3px solid #51deff; outline-offset: 4px; }
+.bp-offer .bp-offer-instructions { font-size: 13px; color: #fff0d6; margin: 14px 0 6px; }
+.bp-offer .bp-offer-fine { font-size: 12px; color: #d8c5de; line-height: 1.65; margin: 0; }
+.bp-offer-art { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 30px 12px; overflow: hidden; }
+.bp-offer-art::before { content: ""; position: absolute; width: 540px; height: 540px; border-radius: 50%; background: repeating-conic-gradient(from 15deg, transparent 0deg 13deg, #ffc66b24 13.3deg 13.9deg, transparent 14.2deg 22deg); animation: bp-ray-arrival 2.5s ease-out both; }
+.bp-offer-orbit { position: absolute; width: 300px; height: 300px; border: 1px solid #f4c56e55; border-radius: 50%; box-shadow: 0 0 0 35px #eec5ff08, 0 0 0 70px #dcb0ff06, 0 0 80px #ff956d2e; }
+.bp-offer-hundred { z-index: 1; font-size: clamp(105px, 12vw, 156px); font-weight: 950; line-height: 1; letter-spacing: -.09em; color: #ffe0a0; background: linear-gradient(140deg, #fff9da 15%, #ffd37e 50%, #fff0b9 66%, #b47b39 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 12px 14px #08031c88); animation: bp-number-arrival 1s cubic-bezier(.18,.82,.28,1.15) both; }
+.bp-offer-hundred > span { font-size: .42em; vertical-align: top; line-height: 1.5; letter-spacing: 0; }
+.bp-offer-art-caption { z-index: 1; color: #ffe3a2; letter-spacing: .4em; font-size: 12px; font-weight: 800; margin-top: 20px; padding-left: .4em; }
+.bp-offer-modal { width: min(860px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; margin: auto; overflow-y: auto; }
+.bp-offer-modal[open] { display: grid; grid-template-columns: .85fr 1.4fr; animation: bp-modal-arrival .65s cubic-bezier(.2,.8,.2,1) both; }
+.bp-offer-modal::backdrop { background: #120a25d9; backdrop-filter: blur(9px); }
+.bp-offer-modal .bp-offer-copy { padding-top: 52px; }
+.bp-offer-close { position: absolute; top: 12px; right: 14px; z-index: 5; min-width: 76px; min-height: 38px; color: #fff2d9; background: #30203d; border: 1px solid #b899ac; border-radius: 22px; font: inherit; font-size: 13px; cursor: pointer; }
+.bp-offer-particles { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.bp-offer-particles i { position: absolute; top: 44%; left: 37%; width: 6px; height: 13px; background: var(--color); border-radius: 1px; opacity: 0; animation: bp-confetti 3.4s var(--delay) cubic-bezier(.1,.65,.25,1) both; }
+.bp-offer-particles i:nth-child(3n) { width: 5px; height: 5px; border-radius: 50%; box-shadow: 0 0 10px var(--color); }
+.bp-offer-recommendation { display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 7px; margin: 12px 0 16px !important; padding: 16px !important; background: linear-gradient(115deg,#301240,#5b214e) !important; border: 1px solid #c98c63 !important; border-radius: 12px !important; color: #fff1d8 !important; text-decoration: none !important; line-height: 1.6 !important; }
+.bp-offer-recommendation .bp-offer-mini-tag { display: inline-block; color: #ffe8ab; font-size: 13px; font-weight: 800; letter-spacing: .04em; }
+.bp-offer-recommendation > strong { font-size: 17px; color: #fff3df; }
+.bp-offer-recommendation del { color: #e3c9da; font-size: 13px; }
+.bp-offer-recommendation b { color: #ffdc87; font-size: 23px; }
+.bp-offer-recommendation > span:last-child { color: #f1d7e6; font-size: 12px; }
+.bp-offer-old-price { font-size: .5em; color: #776c7e; }
+.bp-offer-new-price { color: #9d174d; }
+.bp-offer-price-label { display: block; color: #9d174d; font-size: 15px; }
+.bp-offer-price-note { padding: 16px 20px; margin: 16px 0; color: #7b1e46; background: #fff1e1; border: 1px solid #e7bd83; border-radius: 14px; font-size: 15px; line-height: 1.8; }
+@keyframes bp-confetti { 0% { opacity: 0; transform: translate(0,0) scale(.1); } 8% { opacity: 1; } 65% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--r)); } }
+@keyframes bp-number-arrival { from { opacity: 0; transform: scale(.25) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes bp-ray-arrival { from { opacity: 0; transform: scale(.1) rotate(-35deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes bp-modal-arrival { from { opacity: 0; transform: translateY(22px) scale(.91); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 640px) {
+  .bp-offer-banner, .bp-offer-modal[open] { grid-template-columns: minmax(0,1fr); }
+  .bp-offer-banner { margin: 16px auto 28px; border-radius: 22px; }
+  .bp-offer-art { height: 170px; padding: 25px 12px 0; }
+  .bp-offer-hundred { font-size: 110px; }
+  .bp-offer-art-caption { margin-top: 8px; font-size: 10px; }
+  .bp-offer .bp-offer-copy, .bp-offer-modal .bp-offer-copy { padding: 16px 22px 24px; }
+  .bp-offer .bp-offer-brand { margin-bottom: 14px; }
+  .bp-offer h2 { font-size: 36px; }
+  .bp-offer h2 span { display: inline; margin-left: .15em; }
+  .bp-offer .bp-offer-kicker { font-size: 11px; letter-spacing: .06em; }
+  .bp-offer .bp-offer-item { font-size: 17px; }
+  .bp-offer-price > strong { font-size: 68px; }
+  .bp-offer .bp-offer-deadline { font-size: 13px; }
+  .bp-offer-modal { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); border-radius: 22px; }
+  .bp-offer-modal .bp-offer-art { margin-top: 25px; height: 144px; }
+  .bp-offer-particles i { left: 50%; top: 25%; }
+}
+@media (max-width: 370px) {
+  .bp-offer .bp-offer-copy, .bp-offer-modal .bp-offer-copy { padding-left: 16px; padding-right: 16px; }
+  .bp-offer h2 { font-size: 31px; }
+  .bp-offer-price > strong { font-size: 60px; }
+  .bp-offer .bp-offer-cta { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-offer, .bp-offer *, .bp-offer::before, .bp-offer-art::before { animation: none !important; transition: none !important; }
+  .bp-offer-particles { display: none; }
+}
+@media (prefers-color-scheme: dark) {
+  .bp-offer-new-price, .bp-offer-price-label { color: #ffcf86; }
+  .bp-offer-old-price { color: #c1afc4; }
+}

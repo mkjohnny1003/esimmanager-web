@@ -18,8 +18,8 @@
   }
   if (!isActive(Date.now())) return;
 
-  const home = document.querySelector('[data-bpcare-promo="hero"]');
-  const onBPCare = location.pathname.startsWith('/bpcare/');
+  const isBPCareHome = ['/bpcare/', '/bpcare/index.html'].includes(location.pathname);
+  const home = isBPCareHome && document.querySelector('[data-bpcare-promo="hero"]');
   const source = location.pathname.split('/').filter(Boolean)[0] || 'esimmanager';
   const destination = '/bpcare/?utm_source=' + encodeURIComponent(source) +
     '&utm_medium=website&utm_campaign=' + CAMPAIGN + '#anniversary-offer';
@@ -112,7 +112,7 @@
 
   mounts.forEach(mount => {
     const kind = mount.dataset.bpcarePromo;
-    if (kind === 'hero') {
+    if (mount === home) {
       mount.innerHTML = '<section class="bp-offer bp-offer-banner" id="anniversary-offer" aria-labelledby="bp-offer-title">' + content(false) + '</section>';
     } else if (kind === 'recommendation') {
       mount.innerHTML = `<a class="bp-offer-recommendation" href="${destination}" data-bp-recommendation><span class="bp-offer-mini-tag">歡慶破百 · 限時半價</span><strong>永久移除廣告 <del>NT$120</del> <b>NT$60</b></strong><span>台灣 iOS 限定 · 12/10 23:00 止 · 查看優惠 →</span></a>`;
@@ -145,7 +145,7 @@
       closeDialog();
       offer.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
     });
-    const seenKey = CAMPAIGN + ':' + (onBPCare ? 'bpcare' : 'main');
+    const seenKey = CAMPAIGN + ':bpcare';
     let seen = false;
     try { seen = sessionStorage.getItem(seenKey) === 'seen'; sessionStorage.setItem(seenKey, 'seen'); } catch (_) { /* Storage can be disabled. */ }
     if (!seen && !location.hash) showDialog();

@@ -65,7 +65,7 @@ test('an open page expires, restores its regular price, and stops its timer', ()
 test('all five sister-app recommendations load the shared expiring campaign', () => {
   for (const file of ['index.html', 'renmaimaster/index.html', 'menulens/index.html', 'gutsy/index.html', 'wildwest/index.html']) {
     const html = readFileSync(resolve(__dirname, '..', file), 'utf8');
-    assert.equal((html.match(/data-bpcare-promo="recommendation"/g) || []).length, 1, file);
+    assert.deepEqual(html.match(/data-bpcare-promo="[^"]+"/g), ['data-bpcare-promo="recommendation"'], file);
     assert.match(html, /<script defer src="(?:\.\.\/)?assets\/bpcare-celebration.js\?v=20261208"><\/script>/);
     assert.match(html, /<link rel="stylesheet" href="(?:\.\.\/)?assets\/bpcare-celebration.css\?v=20261208">/);
   }

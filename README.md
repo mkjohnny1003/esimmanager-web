@@ -6,8 +6,8 @@ Official landing page, privacy policy, and user documentation for the eSIMManage
 
 - App Store Connect 已設定 `com.mkjohnny.bpcare.remove_ads_lifetime`：僅台灣，永久移除廣告由 NT$120 降為 NT$60，暫時調價，結束自動恢復 NT$120。App 本身仍免費，無須重新送審。
 - 後台起日 2026-12-08（立即生效）、迄日 2026-12-11。Apple 官方各地區換價時間工具顯示：後台 12/11 對應台灣 **12/10 23:00（UTC 15:00）**，不是午夜。網站公告與倒數採此實際時刻，避免宣傳已結束的優惠。
-- 共用 `assets/bpcare-celebration.js` / `.css`：我的血壓首頁及主站繁中首頁有金色 100+、光芒、彩紙爆發進場視窗、價格與倒數；eSIMManager、人脈大師、MenuLens、胖蛇大作戰、荒野大對決的繁中推薦區加入專屬優惠連結與來源標記。
-- 2026-12-10T23:00:00+08:00 自動移除優惠視窗、橫幅與推薦優惠，價格區恢復 NT$120；持續開著或從背景返回的頁面也會檢查到期。JS 不可用時保留原網站與原價。進場每個首頁每個分頁工作階段一次，可立即關閉，沒有重播按鈕；尊重減少動態效果設定。
+- 只有「我的血壓」首頁顯示金色 100+、光芒、彩紙進場視窗與優惠倒數。eSIMManager、人脈大師、MenuLens、胖蛇大作戰、荒野大對決只在繁中推薦區顯示優惠連結。
+- 台灣時間 2026/12/10 23:00 自動撤下優惠並恢復 NT$120。持續開著或從背景返回的頁面也會檢查到期。我的血壓首頁每個分頁工作階段最多播放一次，可立即關閉，並尊重減少動態效果設定。
 - 我的血壓 App repo 的 `docs/website/build_site.py` 已保留對應掛載點，重新產生首頁不會丟失活動。活動日期與價格只在共用 JS 管理；一般網頁說明與結構化資料仍維持免費下載。
 - 驗證：全站 `node --test tests/*.test.cjs` 53/53 通過，涵蓋時區、截止邊界、倒數、到期後還原原價與跨應用掛載。
 - Apple 時間依據：https://developer.apple.com/help/app-store-connect/reference/pricing-and-availability/app-store-pricing-and-availability-start-times-by-country-or-region/ （日期選 2026-12-11，台灣列）。
